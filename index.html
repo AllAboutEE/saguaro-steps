@@ -36,6 +36,13 @@ h2{font-weight:900;font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacin
 .watch::before{content:"";position:absolute;inset:0 23%;border-radius:22px;background:#2b2c2e}
 .case{position:relative;overflow:hidden;padding:calc(var(--s)*.21);border-radius:50%;background:#3a3c3e;box-shadow:inset 0 0 0 9px #232426,inset 0 0 0 11px #55585b}
 canvas{display:block;width:var(--s);height:var(--s);image-rendering:pixelated}
+.stage[data-watch^=round] .case{padding:calc(var(--s)*.1);box-shadow:inset 0 0 0 3px #6d7074,inset 0 0 0 calc(var(--s)*.1) #0b0b0c}
+.stage[data-watch^=round] canvas,.pick label+label canvas{border-radius:50%}
+.stage[data-watch=round390] .watch::before{background:#2f5d57}
+.stage[data-watch=round454] .watch::before{background:#d9d23c}
+.smooth{image-rendering:auto}
+.pick label{flex-direction:column;justify-content:space-between;gap:6px;flex:1 1 0;max-width:170px;padding:10px 6px 6px;text-align:center;line-height:1.2;font-size:15px}
+.pick canvas{width:88px;height:88px;image-rendering:auto}
 .name{margin-top:14px;font-weight:900;font-size:28px;line-height:1.1}
 .name+span{display:block}
 .play{display:grid;gap:18px;padding-bottom:34px}
@@ -81,14 +88,18 @@ footer p{max-width:80ch}footer p+p{margin-top:8px}
 <section class="band try"><div class="in">
  <div class="intro">
   <h1>Saguaro Steps</h1>
-  <p><b>Walk. Watch it grow.</b> A watch face with a saguaro cactus that grows as you walk, under a sky that follows your weather.</p>
+  <p><b>Walk. Watch it grow.</b> A watch face with a saguaro cactus that grows as you walk, under a sky that follows your weather. In black and white or desert colors, to suit the watch.</p>
   <p class="soon">Coming to the Connect IQ Store.</p>
  </div>
- <div class="stage" id="stage">
+ <div class="stage" id="stage" data-watch="solar">
   <div class="watch"><div class="case"><canvas id="face" width="176" height="176" role="img" aria-label="Watch face"></canvas></div></div>
   <div aria-live="polite"><div class="name" id="name">3 arms</div><span id="next">2,500 steps to 4 arms</span></div>
  </div>
  <div class="play">
+  <fieldset><legend>Watch</legend><div class="opts pick" id="pick">
+   <label><input type="radio" name="watch" value="solar" checked><canvas width="176" height="176" aria-hidden="true"></canvas><span>Black and white</span></label>
+   <label><input type="radio" name="watch" value="round390"><canvas width="390" height="390" aria-hidden="true"></canvas><span>Color, 1.2 inch</span></label>
+   <label><input type="radio" name="watch" value="round454"><canvas width="454" height="454" aria-hidden="true"></canvas><span>Color, 1.4 inch</span></label></div></fieldset>
   <label for="steps">Steps this week <output id="count" for="steps">27,500</output></label>
   <input type="range" id="steps" min="0" max="55000" step="500" value="27500">
   <fieldset><legend>Weather</legend><div class="opts">
@@ -105,17 +116,17 @@ footer p{max-width:80ch}footer p+p{margin-top:8px}
  </div>
  <div class="grow"><h2>Every stage</h2>
  <ul class="grid" id="grid">
-  <li><button type="button" data-stage="0"><i><img src="scenes/sunny-0.png" width="176" height="176" alt="" loading="lazy"></i><b>Bare desert</b><span>0 steps</span></button></li>
-  <li><button type="button" data-stage="1"><i><img src="scenes/sunny-1.png" width="176" height="176" alt="" loading="lazy"></i><b>Sprout</b><span>5,000 steps</span></button></li>
-  <li><button type="button" data-stage="2"><i><img src="scenes/sunny-2.png" width="176" height="176" alt="" loading="lazy"></i><b>Trunk</b><span>10,000 steps</span></button></li>
-  <li><button type="button" data-stage="3"><i><img src="scenes/sunny-3.png" width="176" height="176" alt="" loading="lazy"></i><b>1 arm</b><span>15,000 steps</span></button></li>
-  <li><button type="button" data-stage="4"><i><img src="scenes/sunny-4.png" width="176" height="176" alt="" loading="lazy"></i><b>2 arms</b><span>20,000 steps</span></button></li>
-  <li><button type="button" data-stage="5"><i><img src="scenes/sunny-5.png" width="176" height="176" alt="" loading="lazy"></i><b>3 arms</b><span>25,000 steps</span></button></li>
-  <li><button type="button" data-stage="6"><i><img src="scenes/sunny-6.png" width="176" height="176" alt="" loading="lazy"></i><b>4 arms</b><span>30,000 steps</span></button></li>
-  <li><button type="button" data-stage="7"><i><img src="scenes/sunny-7.png" width="176" height="176" alt="" loading="lazy"></i><b>5 arms</b><span>35,000 steps</span></button></li>
-  <li><button type="button" data-stage="8"><i><img src="scenes/sunny-8.png" width="176" height="176" alt="" loading="lazy"></i><b>6 arms</b><span>40,000 steps</span></button></li>
-  <li><button type="button" data-stage="9"><i><img src="scenes/sunny-9.png" width="176" height="176" alt="" loading="lazy"></i><b>7 arms</b><span>45,000 steps</span></button></li>
-  <li><button type="button" data-stage="10"><i><img src="scenes/sunny-10.png" width="176" height="176" alt="" loading="lazy"></i><b>In bloom</b><span>50,000 steps</span></button></li>
+  <li><button type="button" data-stage="0"><i><img src="scenes/solar/sunny-0.png" width="176" height="176" alt="" loading="lazy"></i><b>Bare desert</b><span>0 steps</span></button></li>
+  <li><button type="button" data-stage="1"><i><img src="scenes/solar/sunny-1.png" width="176" height="176" alt="" loading="lazy"></i><b>Sprout</b><span>5,000 steps</span></button></li>
+  <li><button type="button" data-stage="2"><i><img src="scenes/solar/sunny-2.png" width="176" height="176" alt="" loading="lazy"></i><b>Trunk</b><span>10,000 steps</span></button></li>
+  <li><button type="button" data-stage="3"><i><img src="scenes/solar/sunny-3.png" width="176" height="176" alt="" loading="lazy"></i><b>1 arm</b><span>15,000 steps</span></button></li>
+  <li><button type="button" data-stage="4"><i><img src="scenes/solar/sunny-4.png" width="176" height="176" alt="" loading="lazy"></i><b>2 arms</b><span>20,000 steps</span></button></li>
+  <li><button type="button" data-stage="5"><i><img src="scenes/solar/sunny-5.png" width="176" height="176" alt="" loading="lazy"></i><b>3 arms</b><span>25,000 steps</span></button></li>
+  <li><button type="button" data-stage="6"><i><img src="scenes/solar/sunny-6.png" width="176" height="176" alt="" loading="lazy"></i><b>4 arms</b><span>30,000 steps</span></button></li>
+  <li><button type="button" data-stage="7"><i><img src="scenes/solar/sunny-7.png" width="176" height="176" alt="" loading="lazy"></i><b>5 arms</b><span>35,000 steps</span></button></li>
+  <li><button type="button" data-stage="8"><i><img src="scenes/solar/sunny-8.png" width="176" height="176" alt="" loading="lazy"></i><b>6 arms</b><span>40,000 steps</span></button></li>
+  <li><button type="button" data-stage="9"><i><img src="scenes/solar/sunny-9.png" width="176" height="176" alt="" loading="lazy"></i><b>7 arms</b><span>45,000 steps</span></button></li>
+  <li><button type="button" data-stage="10"><i><img src="scenes/solar/sunny-10.png" width="176" height="176" alt="" loading="lazy"></i><b>In bloom</b><span>50,000 steps</span></button></li>
  </ul></div>
 </div></section>
 
@@ -139,36 +150,55 @@ footer p{max-width:80ch}footer p+p{margin-top:8px}
 // Same shapes and positions as the app: source/GlyphEngine.mc and source/SubWindowEngine.mc.
 const BIG={"0":[[0,0,9,3],[0,10,9,3],[0,0,3,8],[6,0,3,8],[0,5,3,8],[6,5,3,8]],"1":[[3,0,3,13]],"2":[[0,0,9,3],[6,0,3,8],[0,5,9,3],[0,5,3,8],[0,10,9,3]],"3":[[0,0,9,3],[6,0,3,8],[0,5,9,3],[6,5,3,8],[0,10,9,3]],"4":[[0,0,3,8],[0,5,9,3],[6,0,3,13]],"5":[[0,0,9,3],[0,0,3,8],[0,5,9,3],[6,5,3,8],[0,10,9,3]],"6":[[0,0,9,3],[0,0,3,8],[0,5,9,3],[0,5,3,8],[6,5,3,8],[0,10,9,3]],"7":[[0,0,9,3],[6,0,3,13]],"8":[[0,0,9,3],[0,5,9,3],[0,10,9,3],[0,0,3,8],[6,0,3,8],[0,5,3,8],[6,5,3,8]],"9":[[0,0,9,3],[0,0,3,8],[6,0,3,8],[0,5,9,3],[6,5,3,8],[0,10,9,3]],":":[[0,2,3,3],[0,8,3,3]]},SMALL={"0":[4,15,9,9,9,9,15],"1":[4,2,6,2,2,2,15],"2":[4,15,1,15,8,8,15],"3":[4,15,1,7,1,1,15],"4":[4,9,9,15,1,1,1],"5":[4,15,8,15,1,1,15],"6":[4,15,8,15,9,9,15],"7":[4,15,1,2,2,4,4],"8":[4,15,9,15,9,9,15],"9":[4,15,9,15,1,1,15],",":[2,0,0,0,0,1,2],"P":[4,14,9,14,8,8,8],"M":[5,17,27,21,17,17,17],"A":[4,6,9,15,9,9,9],"B":[4,14,9,14,9,9,14],"°":[4,6,9,6,0,0,0],"-":[3,0,0,7,0,0,0]},FEET=[14,31,31,31,1806,3968,3982,3982,1792,0,1792,1792],NAMES=["Bare desert","Sprout","Trunk","1 arm","2 arms","3 arms","4 arms","5 arms","6 arms","7 arms","In bloom"],EACH=5000,LAST=10;
 const TEMP={sunny:'91',partly:'84',cloudy:'72',rain:'61'};
-const $=id=>document.getElementById(id),cv=$('face'),g=cv.getContext('2d'),picked=n=>document.querySelector(`[name=${n}]:checked`).value;
+const $=id=>document.getElementById(id),cv=$('face'),picked=n=>document.querySelector(`[name=${n}]:checked`).value;
+let g=cv.getContext('2d');
 const box=(x,y,w,h)=>g.fillRect(x,y,w,h),half=n=>Math.floor(n/2),say=n=>n.toLocaleString('en-US');
 const wide=(t,w)=>[...t].reduce((n,c)=>n+w(c),t.length-1);
-// each shape is drawn twice: a black edge, then the white shape
-const twice=f=>{for(const e of [1,0]){g.fillStyle=e?'#000':'#fff';f((x,y,w,h)=>box(x-e,y-e,w+2*e,h+2*e))}};
+// each shape is drawn twice: a black edge, then the shape in its color
+let edge=1,ink='#fff';
+const twice=f=>{for(const e of [edge,0]){g.fillStyle=e?'#000':ink;f((x,y,w,h)=>box(x-e,y-e,w+2*e,h+2*e))}};
 const mask=(put,x,y,w,rows,k)=>rows.forEach((b,r)=>{for(let i=0;i<w;i++)if(b>>(w-1-i)&1)put(x+i*k,y+r*k,k,k)});
 function big(right,y,t,k){const w=c=>c===':'?3:9,x0=right-wide(t,w)*k;
  twice(put=>{let x=x0;for(const c of t){for(const [a,b,p,q] of BIG[c])put(x+a*k,y+b*k,p*k,q*k);x+=(w(c)+1)*k}})}
 function small(right,y,t,k){const w=c=>SMALL[c][0],x0=right-wide(t,w)*k;
  twice(put=>{let x=x0;for(const c of t){mask(put,x,y,w(c),SMALL[c].slice(1),k);x+=(w(c)+1)*k}});return x0}
 const centre=(cx,y,t,k,lead=t)=>small(cx-half(wide(lead,c=>SMALL[c][0])*k)+wide(t,c=>SMALL[c][0])*k,y,t,k);
+function heart(cx,cy,r,v){disc(cx-r,cy,r,v);disc(cx+r,cy,r,v);for(let i=0;i<=2*r;i++)box(cx-(2*r-i),cy+i,2*(2*r-i)+1,1)}
 function disc(cx,cy,r,v){g.fillStyle=v;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r*.6)box(cx+x,cy+y,1,1)}
+// The color watches: source/RoundFaceLayout.mc and source/RoundPlace.mc.
+const PLACE={390:{k:4,time:374,steps:342,hz:252,win:[272,98,56],t:4},454:{k:6,time:438,steps:402,hz:284,win:[322,118,64],t:5}},SOFT='#ffce96';
+function drawRound(img,s,w){
+ const p=PLACE[w],[cx,cy,r]=p.win,soft=f=>{ink=SOFT;const v=f();ink='#fff';return v};
+ edge=2;g.imageSmoothingEnabled=false;g.drawImage(img,0,0,w,w);
+ if(s.win!=='off'){const ring=n=>{g.beginPath();g.arc(cx+.5,cy+.5,n,0,7)};g.fillStyle='#000';ring(r+.5);g.fill();g.strokeStyle=SOFT;g.lineWidth=3;ring(r-5);g.stroke()}
+ if(s.win==='temp')centre(cx,cy-3*p.t,s.temp+'°',p.t,s.temp);
+ if(s.win==='hr'){heart(cx,cy-26,8,SOFT);centre(cx,cy-4,'72',4);soft(()=>centre(cx,cy+25,'BPM',2))}
+ const h=s.now.getHours();
+ big(p.time,p.hz-8-13*p.k,clock(s),p.k);if(!s.h24)soft(()=>small(p.time-6,p.hz+8,h<12?'AM':'PM',2));
+ const x=small(p.steps,p.hz+28,say(s.today),4);soft(()=>twice(put=>mask(put,x-32,p.hz+28,12,FEET,2)));edge=1}
+const clock=s=>{const h=s.now.getHours();return(s.h24?String(h).padStart(2,'0'):h%12||12)+':'+String(s.now.getMinutes()).padStart(2,'0')};
 const stageOf=n=>Math.min(LAST,Math.floor(n/EACH));
 function draw(img,s){
  g.fillStyle='#000';box(0,0,176,176);g.drawImage(img,0,0);
  if(s.win!=='off'){disc(144,31,31,'#000');g.fillStyle='#fff';
   for(let y=0;y<62;y++)for(let x=113;x<176;x++){const r=Math.hypot(x-144,y-31);if(r>=27&&r<29)box(x,y,1,1)}}
  if(s.win==='temp')centre(144,25,s.temp+'°',2,s.temp);
- if(s.win==='hr'){disc(139,22,5,'#fff');disc(149,22,5,'#fff');for(let i=0;i<=10;i++)box(144-(10-i),22+i,2*(10-i)+1,1);centre(144,34,'72',2);centre(144,49,'BPM',1)}
- const h=s.now.getHours(),m=String(s.now.getMinutes()).padStart(2,'0');
- big(170,86,(s.h24?String(h).padStart(2,'0'):h%12||12)+':'+m,2);if(!s.h24)small(170,116,h<12?'AM':'PM',1);
+ if(s.win==='hr'){heart(144,22,5,'#fff');centre(144,34,'72',2);centre(144,49,'BPM',1)}
+ const h=s.now.getHours();
+ big(170,86,clock(s),2);if(!s.h24)small(170,116,h<12?'AM':'PM',1);
  const x=small(170,129,say(s.today),2);twice(put=>mask(put,x-16,129,12,FEET,1));
  // the watch's case: the corners, and the ring around the round window
  for(let y=0;y<176;y++)for(let x=0;x<176;x++){const r=Math.hypot(x-144,y-31);if(r>31&&(r<=44||Math.hypot(x-87.5,y-87.5)>98))g.clearRect(x,y,1,1)}}
-const pics={};let want;
+const pics={},wants=new Map;
 function pic(k){return pics[k]||=Object.assign(new Image,{src:`scenes/${k}.png`})}
 function show(){
- const week=+$('steps').value,stage=stageOf(week),sky=picked('sky'),img=pic(sky+'-'+stage);want=img;
- const paint=()=>{if(want===img)draw(img,{win:picked('win'),temp:TEMP[sky],h24:$('h24').checked,today:Math.round(week/7),now:window.testTime||new Date})};
- img.complete?img.naturalWidth&&paint():img.addEventListener('load',paint,{once:true});
+ const week=+$('steps').value,stage=stageOf(week),sky=picked('sky');
+ const one=(c,watch)=>{const img=pic(watch+'/'+sky+'-'+stage),w=watch==='solar'?176:+watch.slice(5);wants.set(c,img);
+  const paint=()=>{if(wants.get(c)!==img)return;if(c.width!==w)c.width=c.height=w;g=c.getContext('2d');
+   const s={win:picked('win'),temp:TEMP[sky],h24:$('h24').checked,today:Math.round(week/7),now:window.testTime||new Date};
+   w===176?draw(img,s):drawRound(img,s,w)};
+  img.complete?img.naturalWidth&&paint():img.addEventListener('load',paint,{once:true})};
+ one(cv,picked('watch'));document.querySelectorAll('#pick label').forEach(l=>one(l.querySelector('canvas'),l.querySelector('input').value));
  return stage}
 function set(id,t){if($(id).textContent!==t)$(id).textContent=t}
 function change(){
@@ -176,16 +206,20 @@ function change(){
  set('count',say(week));set('name',name);
  set('next',stage===LAST?'As far as it goes, until Monday':say((stage+1)*EACH-week)+((stage+1)*EACH-week===1?' step':' steps')+' to '+NAMES[stage+1].toLowerCase().replace('in bloom','bloom'));
  $('steps').setAttribute('aria-valuetext',say(week)+' steps: '+name);
- cv.setAttribute('aria-label','Watch face: '+name+', '+picked('sky')+' sky');
+ cv.setAttribute('aria-label','Watch face: '+name+', '+picked('sky')+' sky, '+document.querySelector('#pick :checked~span').textContent);
+ const watch=picked('watch');if($('stage').dataset.watch!==watch){$('stage').dataset.watch=watch;fit();
+  document.querySelectorAll('#grid img').forEach((m,i)=>m.src=`scenes/${watch}/sunny-${i}.png`)}
  document.querySelectorAll('#grid button').forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))}
 function fit(){ // whole screen pixels only, so the dots stay even
- const d=devicePixelRatio||1,phone=innerWidth<=820,room=phone?Math.min(innerWidth*.5,innerHeight*.23):Math.min($('stage').clientWidth,innerHeight-200)/1.42;
- $('stage').style.setProperty('--s',Math.max(1,Math.floor(Math.max(150,room)*d/176+.02))*176/d+'px')}
+ const d=devicePixelRatio||1,phone=innerWidth<=820,watch=picked('watch'),solar=watch==='solar',dots=solar?176:Math.floor(+watch.slice(5)/2);
+ const room=Math.max(150,(phone?Math.min(innerWidth*.71,innerHeight*.327):Math.min($('stage').clientWidth,innerHeight-200))/(solar?1.42:1.2));
+ let size=Math.max(1,Math.floor(room*d/dots+.02))*dots/d;const rough=!solar&&(size<room*.85||size>room*1.05);if(rough)size=Math.floor(room);
+ cv.classList.toggle('smooth',rough);$('stage').style.setProperty('--s',size+'px')}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('steps').value=b.dataset.stage*EACH;change()}});
 $('h24').checked=!new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12;
 document.querySelector('.play').addEventListener('input',change);addEventListener('resize',fit);
 fit();change();setInterval(show,1000);
-addEventListener('load',()=>{for(const s in TEMP)for(let i=0;i<=LAST;i++)pic(s+'-'+i)});
+addEventListener('load',()=>{for(const w of ['solar','round390','round454'])for(const s in TEMP)for(let i=0;i<=LAST;i++)pic(w+'/'+s+'-'+i)});
 }
 </script>
 </body>
