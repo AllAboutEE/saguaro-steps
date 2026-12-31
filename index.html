@@ -40,7 +40,7 @@ canvas{display:block;width:var(--s);height:var(--s);image-rendering:pixelated}
 .stage[data-watch^=round] canvas,.pick label+label canvas{border-radius:50%}
 .stage[data-watch=round390] .watch::before{background:#2f5d57}
 .stage[data-watch=round454] .watch::before{background:#d9d23c}
-.smooth{image-rendering:auto}
+.stage[data-watch^=round] canvas{image-rendering:auto}
 .pick label{flex-direction:column;justify-content:space-between;gap:6px;flex:1 1 0;max-width:170px;padding:10px 6px 6px;text-align:center;line-height:1.2;font-size:15px}
 .pick canvas{width:88px;height:88px;image-rendering:auto}
 .name{margin-top:14px;font-weight:900;font-size:28px;line-height:1.1}
@@ -154,9 +154,8 @@ const $=id=>document.getElementById(id),cv=$('face'),picked=n=>document.querySel
 let g=cv.getContext('2d');
 const box=(x,y,w,h)=>g.fillRect(x,y,w,h),half=n=>Math.floor(n/2),say=n=>n.toLocaleString('en-US');
 const wide=(t,w)=>[...t].reduce((n,c)=>n+w(c),t.length-1);
-// each shape is drawn twice: a black edge, then the shape in its color
-let edge=1,ink='#fff';
-const twice=f=>{for(const e of [edge,0]){g.fillStyle=e?'#000':ink;f((x,y,w,h)=>box(x-e,y-e,w+2*e,h+2*e))}};
+// each shape is drawn twice: a black edge, then the shape in white
+const twice=f=>{for(const e of [1,0]){g.fillStyle=e?'#000':'#fff';f((x,y,w,h)=>box(x-e,y-e,w+2*e,h+2*e))}};
 const mask=(put,x,y,w,rows,k)=>rows.forEach((b,r)=>{for(let i=0;i<w;i++)if(b>>(w-1-i)&1)put(x+i*k,y+r*k,k,k)});
 function big(right,y,t,k){const w=c=>c===':'?3:9,x0=right-wide(t,w)*k;
  twice(put=>{let x=x0;for(const c of t){for(const [a,b,p,q] of BIG[c])put(x+a*k,y+b*k,p*k,q*k);x+=(w(c)+1)*k}})}
@@ -165,17 +164,24 @@ function small(right,y,t,k){const w=c=>SMALL[c][0],x0=right-wide(t,w)*k;
 const centre=(cx,y,t,k,lead=t)=>small(cx-half(wide(lead,c=>SMALL[c][0])*k)+wide(t,c=>SMALL[c][0])*k,y,t,k);
 function heart(cx,cy,r,v){disc(cx-r,cy,r,v);disc(cx+r,cy,r,v);for(let i=0;i<=2*r;i++)box(cx-(2*r-i),cy+i,2*(2*r-i)+1,1)}
 function disc(cx,cy,r,v){g.fillStyle=v;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r*.6)box(cx+x,cy+y,1,1)}
-// The color watches: source/RoundFaceLayout.mc and source/RoundPlace.mc.
-const PLACE={390:{k:4,time:374,steps:342,hz:252,win:[272,98,56],t:4},454:{k:6,time:438,steps:402,hz:284,win:[322,118,64],t:5}},SOFT='#ffce96';
-function drawRound(img,s,w){
- const p=PLACE[w],[cx,cy,r]=p.win,soft=f=>{ink=SOFT;const v=f();ink='#fff';return v};
- edge=2;g.imageSmoothingEnabled=false;g.drawImage(img,0,0,w,w);
- if(s.win!=='off'){const ring=n=>{g.beginPath();g.arc(cx+.5,cy+.5,n,0,7)};g.fillStyle='#000';ring(r+.5);g.fill();g.strokeStyle=SOFT;g.lineWidth=3;ring(r-5);g.stroke()}
- if(s.win==='temp')centre(cx,cy-3*p.t,s.temp+'°',p.t,s.temp);
- if(s.win==='hr'){heart(cx,cy-26,8,SOFT);centre(cx,cy-4,'72',4);soft(()=>centre(cx,cy+25,'BPM',2))}
- const h=s.now.getHours();
- big(p.time,p.hz-8-13*p.k,clock(s),p.k);if(!s.h24)soft(()=>small(p.time-6,p.hz+8,h<12?'AM':'PM',2));
- const x=small(p.steps,p.hz+28,say(s.today),4);soft(()=>twice(put=>mask(put,x-32,p.hz+28,12,FEET,2)));edge=1}
+// The color watches, put together from the app's own pictures as in source/RoundFaceLayout.mc and source/RoundPlace.mc.
+const PLACE={"390":{"time":374,"hz":252,"steps":342,"base":303,"feet":19,"win":[272,98,56],"plant":{"sun_1":[74,281],"sun_2":[67,52],"sun_3":[50,52],"sun_4":[50,52],"sun_5":[50,52],"sun_6":[50,52],"sun_7":[50,52],"sun_8":[50,52],"sun_9":[50,52],"sun_b7":[50,48],"dull_1":[76,281],"dull_2":[68,52],"dull_3":[50,52],"dull_4":[50,52],"dull_5":[50,52],"dull_6":[50,52],"dull_7":[50,52],"dull_8":[50,52],"dull_9":[50,52],"dull_b7":[50,48]},"letters":{"time":["0123456789:",75,80,17,62,[41,26,38,37,41,37,39,34,40,40,15]],"steps":["0123456789,",48,55,14,37,[19,12,18,18,20,19,19,16,19,19,7]],"half":["AMPB",35,35,11,23,[12,13,11,11]],"temp":["0123456789-°",33,43,2,40,[29,18,28,27,29,27,28,24,29,28,19,19]],"temp3":["0123456789-°",26,31,2,29,[22,14,20,20,22,20,21,18,21,21,15,14]]}},"454":{"time":438,"hz":284,"steps":402,"base":339,"feet":22,"win":[322,118,64],"plant":{"sun_1":[82,313],"sun_2":[60,84],"sun_3":[58,84],"sun_4":[58,84],"sun_5":[58,84],"sun_6":[58,84],"sun_7":[58,84],"sun_8":[58,84],"sun_9":[58,84],"sun_b7":[58,80],"dull_1":[84,313],"dull_2":[61,84],"dull_3":[58,84],"dull_4":[58,84],"dull_5":[58,84],"dull_6":[58,84],"dull_7":[58,84],"dull_8":[58,84],"dull_9":[58,84],"dull_b7":[58,80]},"letters":{"time":["0123456789:",91,98,17,80,[57,35,53,51,57,52,53,47,54,54,21]],"steps":["0123456789,",52,59,14,40,[24,14,21,21,23,21,21,19,22,21,9]],"half":["AMPB",38,36,11,24,[14,16,13,13]],"temp":["0123456789-°",38,48,2,45,[34,20,31,31,34,32,32,28,32,32,21,21]],"temp3":["0123456789-°",30,37,2,35,[26,15,24,23,25,24,23,21,24,23,16,16]]}}};
+const plantOf=(sky,stage)=>stage?(sky==='sunny'||sky==='partly'?'sun_':'dull_')+(stage===LAST?'b7':stage):'';
+const LETTERS=['time_edge','time','steps_edge','steps','half_edge','half','temp','temp3'].map(n=>'letters_'+n);
+const partsOf=(watch,sky,stage)=>['back_'+sky,plantOf(sky,stage),'glass_'+sky,'heart','feet',...LETTERS].filter(Boolean).map(n=>watch+'/'+n);
+function drawRound(pics,s,w,sky,stage){
+ const p=PLACE[w],[cx,cy,r]=p.win,n=k=>pics[`round${w}/${k}`],put=(k,x,y)=>g.drawImage(n(k),Math.trunc(x),Math.trunc(y));
+ const width=(m,t)=>[...t].reduce((v,c)=>v+m[5][m[0].indexOf(c)],0);
+ const row=(k,m,x,y,t)=>{for(const c of t){const i=m[0].indexOf(c);g.drawImage(n('letters_'+k),i*m[1],0,m[1],m[2],x-m[3],y-m[4],m[1],m[2]);x+=m[5][i]}};
+ const text=(k,x,y,t,edge=true)=>{const m=p.letters[k];if(edge)row(k+'_edge',m,x,y,t);row(k,m,x,y,t)};
+ const right=(k,x,y,t)=>{const v=width(p.letters[k],t);text(k,x-v,y,t);return v};
+ g.clearRect(0,0,w,w);put('back_'+sky,0,0);if(stage)put(plantOf(sky,stage),...p.plant[plantOf(sky,stage)]);
+ if(s.win!=='off')put('glass_'+sky,cx-r-2,cy-r-2);
+ if(s.win==='temp')text('temp',cx-half(width(p.letters.temp,s.temp)),cy+Math.trunc(r*.29),s.temp+'°',false);
+ if(s.win==='hr'){put('heart',cx-half(n('heart').width),cy-Math.trunc(r*.7));
+  text('temp3',cx-half(width(p.letters.temp3,'72')),cy+Math.trunc(r*.2),'72',false);text('half',cx-half(width(p.letters.half,'BPM')),cy+Math.trunc(r*.56),'BPM',false)}
+ right('time',p.time,p.hz-10,clock(s));if(!s.h24)right('half',p.time-4,p.hz+22,s.now.getHours()<12?'AM':'PM');
+ const v=right('steps',p.steps,p.base,say(s.today));put('feet',p.steps-v-Math.trunc(p.feet*5/4)-3,p.base-p.feet-3)}
 const clock=s=>{const h=s.now.getHours();return(s.h24?String(h).padStart(2,'0'):h%12||12)+':'+String(s.now.getMinutes()).padStart(2,'0')};
 const stageOf=n=>Math.min(LAST,Math.floor(n/EACH));
 function draw(img,s){
@@ -190,14 +196,16 @@ function draw(img,s){
  // the watch's case: the corners, and the ring around the round window
  for(let y=0;y<176;y++)for(let x=0;x<176;x++){const r=Math.hypot(x-144,y-31);if(r>31&&(r<=44||Math.hypot(x-87.5,y-87.5)>98))g.clearRect(x,y,1,1)}}
 const pics={},wants=new Map;
-function pic(k){return pics[k]||=Object.assign(new Image,{src:`scenes/${k}.png`})}
+function pic(k){return pics[k]||=Object.assign(new Image,{src:`scenes/${k}.${k.startsWith('solar')?'png':'webp'}`})}
 function show(){
  const week=+$('steps').value,stage=stageOf(week),sky=picked('sky');
- const one=(c,watch)=>{const img=pic(watch+'/'+sky+'-'+stage),w=watch==='solar'?176:+watch.slice(5);wants.set(c,img);
-  const paint=()=>{if(wants.get(c)!==img)return;if(c.width!==w)c.width=c.height=w;g=c.getContext('2d');
+ const one=(c,watch)=>{const solar=watch==='solar',w=solar?176:+watch.slice(5),keys=solar?[watch+'/'+sky+'-'+stage]:partsOf(watch,sky,stage),all=keys.map(pic),tag=keys.join();wants.set(c,tag);
+  const ready=()=>all.every(i=>i.complete&&i.naturalWidth);
+  const paint=()=>{if(wants.get(c)!==tag||!ready())return;const small=!solar&&c!==cv,to=small?new OffscreenCanvas(w,w):c;if(!small&&c.width!==w)c.width=c.height=w;g=to.getContext('2d');
    const s={win:picked('win'),temp:TEMP[sky],h24:$('h24').checked,today:Math.round(week/7),now:window.testTime||new Date};
-   w===176?draw(img,s):drawRound(img,s,w)};
-  img.complete?img.naturalWidth&&paint():img.addEventListener('load',paint,{once:true})};
+   solar?draw(all[0],s):drawRound(pics,s,w,sky,stage);
+   if(small){if(c.width!==176)c.width=c.height=176;g=c.getContext('2d');g.imageSmoothingQuality='high';g.clearRect(0,0,176,176);g.drawImage(to,0,0,176,176)}};
+  ready()?paint():all.forEach(i=>i.complete||i.addEventListener('load',paint,{once:true}))};
  one(cv,picked('watch'));document.querySelectorAll('#pick label').forEach(l=>one(l.querySelector('canvas'),l.querySelector('input').value));
  return stage}
 function set(id,t){if($(id).textContent!==t)$(id).textContent=t}
@@ -208,18 +216,19 @@ function change(){
  $('steps').setAttribute('aria-valuetext',say(week)+' steps: '+name);
  cv.setAttribute('aria-label','Watch face: '+name+', '+picked('sky')+' sky, '+document.querySelector('#pick :checked~span').textContent);
  const watch=picked('watch');if($('stage').dataset.watch!==watch){$('stage').dataset.watch=watch;fit();
-  document.querySelectorAll('#grid img').forEach((m,i)=>m.src=`scenes/${watch}/sunny-${i}.png`)}
+  document.querySelectorAll('#grid img').forEach((m,i)=>m.src=`scenes/${watch}/sunny-${i}.${watch==='solar'?'png':'webp'}`);warm(watch)}
  document.querySelectorAll('#grid button').forEach((b,i)=>b.setAttribute('aria-pressed',i===stage))}
-function fit(){ // whole screen pixels only, so the dots stay even
- const d=devicePixelRatio||1,phone=innerWidth<=820,watch=picked('watch'),solar=watch==='solar',dots=solar?176:Math.floor(+watch.slice(5)/2);
+function fit(){ // the black and white watch: whole screen pixels only, so the dots stay even
+ const d=devicePixelRatio||1,phone=innerWidth<=820,solar=picked('watch')==='solar';
  const room=Math.max(150,(phone?Math.min(innerWidth*.71,innerHeight*.327):Math.min($('stage').clientWidth,innerHeight-200))/(solar?1.42:1.2));
- let size=Math.max(1,Math.floor(room*d/dots+.02))*dots/d;const rough=!solar&&(size<room*.85||size>room*1.05);if(rough)size=Math.floor(room);
- cv.classList.toggle('smooth',rough);$('stage').style.setProperty('--s',size+'px')}
+ $('stage').style.setProperty('--s',(solar?Math.max(1,Math.floor(room*d/176+.02))*176/d:Math.floor(room))+'px')}
+// fetch the rest of a watch's pictures, a color watch's only once it is picked
+function warm(watch){for(const s in TEMP)for(let i=0;i<=LAST;i++)watch==='solar'?pic(watch+'/'+s+'-'+i):partsOf(watch,s,i).forEach(pic)}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('steps').value=b.dataset.stage*EACH;change()}});
 $('h24').checked=!new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12;
 document.querySelector('.play').addEventListener('input',change);addEventListener('resize',fit);
 fit();change();setInterval(show,1000);
-addEventListener('load',()=>{for(const w of ['solar','round390','round454'])for(const s in TEMP)for(let i=0;i<=LAST;i++)pic(w+'/'+s+'-'+i)});
+addEventListener('load',()=>warm(picked('watch')));
 }
 </script>
 </body>
